@@ -17,15 +17,44 @@ bugs and it will investigate them in two different orders.
 ## Quick start
 
 ```bash
-npm install
+git clone https://github.com/SARELLA-VENKAT/DevInsight-AI.git
+cd DevInsight-AI
 
-cp .env.example .env      # then paste your API key into .env
+npm install                 # 1. dependencies (node_modules is gitignored)
 
-node agent.js ./my-project --issue "npm test fails with MODULE_NOT_FOUND"
+cp .env.example .env        # 2. config  (Windows CMD:  copy .env.example .env)
+                            #    then open .env and paste your API key
+
+node agent.js . --issue "Are there any missing environment variables?"
 ```
 
-You need a free API key from **https://console.groq.com/keys** — no credit card
-required. (See [Why Groq](#why-groq-when-the-prd-says-openai) below.)
+Get a free API key at **https://console.groq.com/keys** — no credit card
+required. Paste it into `.env`:
+
+```env
+OPENAI_API_KEY=gsk_your_actual_key_here
+OPENAI_BASE_URL=https://api.groq.com/openai/v1
+OPENAI_MODEL=llama-3.3-70b-versatile
+```
+
+### Troubleshooting
+
+Both of these are expected on a fresh clone — neither is a bug:
+
+| Error | Cause | Fix |
+|---|---|---|
+| `ERR_MODULE_NOT_FOUND: Cannot find package 'dotenv'` | `node_modules/` is gitignored, so a clone has no dependencies | `npm install` |
+| `✗ OPENAI_API_KEY is not set` | `.env` is gitignored, so a clone has no config | `cp .env.example .env`, then add your key |
+| `✗ 401 Invalid API Key` | The key is wrong, revoked, or truncated | Paste a fresh key. Groq keys are 56 characters and start `gsk_` |
+| `✗ 429 ...` | Genuinely rate limited (free tier) | Wait a minute and retry |
+
+`401` and `429` are different failures: `401` means the key is rejected, `429`
+means the key is fine but you are sending too fast. Check the `code` field in
+the response body rather than guessing.
+
+**Each clone needs its own `.env`.** It is gitignored on purpose — that is what
+stops your API key from being published — so copying the folder or cloning it
+somewhere new means setting up `.env` again in that copy.
 
 ---
 

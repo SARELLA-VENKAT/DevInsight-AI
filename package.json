@@ -9,6 +9,7 @@
     "node": ">=20.0.0"
   },
   "scripts": {
+    "setup": "node -e \"const f=require('fs');f.existsSync('.env')?console.log('.env already exists - leaving it alone'):(f.copyFileSync('.env.example','.env'),console.log('created .env - now open it and paste your API key from https://console.groq.com/keys'))\"",
     "start": "node agent.js",
     "self": "node agent.js . --issue \"Review this project for latent bugs or risky patterns\""
   },
