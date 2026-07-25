@@ -1,0 +1,17 @@
+node_modules/
+
+# Never commit real API keys. .env.example is the committed template.
+.env
+
+# Generated RCA reports are local artefacts, not source.
+# docs/example-report.md is committed on purpose as a sample of the output.
+reports/*.md
+
+# Shallow clones made by the cloneRepository tool.
+.devinsight-cache/
+
+# Editor and OS files
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini

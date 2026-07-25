@@ -1,0 +1,4 @@
+# Keep line endings consistent across machines. Without this, a Windows clone
+# rewrites every file to CRLF and the first commit from macOS/Linux shows the
+# whole repository as modified.
+* text=auto eol=lf

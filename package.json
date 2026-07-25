@@ -1,0 +1,28 @@
+{
+  "name": "devinsight-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Intelligent Root Cause Analysis agent - the LLM chooses the investigation path.",
+  "type": "module",
+  "main": "agent.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node agent.js",
+    "self": "node agent.js . --issue \"Review this project for latent bugs or risky patterns\""
+  },
+  "keywords": [
+    "ai-agent",
+    "root-cause-analysis",
+    "debugging",
+    "cli"
+  ],
+  "author": "Sarella Venkat",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "openai": "^6.49.0",
+    "simple-git": "^3.36.0"
+  }
+}
